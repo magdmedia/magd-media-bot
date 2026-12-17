@@ -1,11 +1,6 @@
----
-title: Magd Media Bot
-emoji: 🎬
-colorFrom: purple
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
+# Magd Media Bot
 
-Telegram downloader bot for Magd Media (webhook mode).
+Telegram downloader bot (facebook, instagram, tiktok, and more) with an admin panel.
+
+Run: `pip install -r requirements.txt` then `python bot.py` (polling).
+Environment: `BOT_TOKEN`, `ADMIN_ID`.
