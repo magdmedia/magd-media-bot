@@ -1,7 +1,17 @@
 import sqlite3
 import os
 
-DB_NAME = "bot_database.db"
+def _db_path():
+    explicit = os.environ.get("DB_PATH")
+    if explicit:
+        return explicit
+    # FadeHost keeps /data across deploys and restarts; fall back to the code dir elsewhere.
+    if os.path.isdir("/data") and os.access("/data", os.W_OK):
+        return "/data/bot_database.db"
+    return "bot_database.db"
+
+
+DB_NAME = _db_path()
 
 def get_connection():
     return sqlite3.connect(DB_NAME, check_same_thread=False)
